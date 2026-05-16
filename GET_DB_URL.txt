@@ -1,0 +1,30 @@
+HOW TO GET THE CORRECT DATABASE URL FROM SUPABASE
+=================================================
+
+The connection string format `db.xxx.supabase.co` requires IPv6.
+Most home/office networks are IPv4-only and cannot reach it.
+
+YOU NEED THE SESSION POOLER URL INSTEAD:
+
+Step 1:
+  Go to https://supabase.com/dashboard
+  → Click your project "learnwithflow"
+
+Step 2:
+  Left sidebar → Settings → Database
+
+Step 3:
+  Scroll down to "Connection string" section
+  Look for "Session" mode pooler (NOT Transaction mode)
+  
+  It will look like:
+  postgresql://postgres.oflinxsxlgtgtnlqjaul:[YOUR-PASSWORD]@aws-0-ap-southeast-1.pooler.supabase.com:5432/postgres
+
+Step 4:
+  Replace [YOUR-PASSWORD] with: Jagruth@4321
+
+Step 5:
+  Paste that full URL into: backend/.env
+  Replace the DATABASE_URL line with it
+
+THEN run: npm run seed

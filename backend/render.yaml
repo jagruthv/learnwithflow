@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: learnwithflow-api
+    env: node
+    region: singapore
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false          # set manually in Render dashboard
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      - key: PISTON_URL
+        value: https://emkc.org/api/v2/piston
+      - key: ALLOWED_ORIGINS
+        sync: false          # set to your Vercel frontend URL
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false          # paste the full JSON content of the service account key

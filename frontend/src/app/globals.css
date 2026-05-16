@@ -1,0 +1,186 @@
+@import "tailwindcss";
+
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --gray-950: #0a0a0a;
+  --gray-900: #111111;
+  --gray-800: #1a1a1a;
+  --gray-700: #2a2a2a;
+  --gray-600: #3a3a3a;
+  --gray-500: #666666;
+  --gray-400: #888888;
+  --gray-300: #aaaaaa;
+  --gray-200: #cccccc;
+  --gray-100: #eeeeee;
+  --accent:   #ffffff;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-inter), system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+/* ── Typography ─────────────────────────────────────────────── */
+.font-mono { font-family: var(--font-mono), 'Courier New', monospace; }
+
+h1,h2,h3,h4 { font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--gray-900); }
+::-webkit-scrollbar-thumb { background: var(--gray-700); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gray-600); }
+
+/* ── Selection ──────────────────────────────────────────────── */
+::selection { background: white; color: black; }
+
+/* ── Focus ring ─────────────────────────────────────────────── */
+:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+
+/* ── Transitions ────────────────────────────────────────────── */
+.transition-fast { transition: all 0.15s ease; }
+.transition-base { transition: all 0.25s ease; }
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 0.5rem; padding: 0.625rem 1.25rem;
+  font-size: 0.875rem; font-weight: 600;
+  border-radius: 6px; border: 1px solid transparent;
+  cursor: pointer; transition: all 0.15s ease;
+  white-space: nowrap;
+}
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.btn-primary {
+  background: white; color: black; border-color: white;
+}
+.btn-primary:hover:not(:disabled) { background: var(--gray-200); }
+
+.btn-secondary {
+  background: transparent; color: white; border-color: var(--gray-700);
+}
+.btn-secondary:hover:not(:disabled) { border-color: white; background: var(--gray-900); }
+
+.btn-ghost {
+  background: transparent; color: var(--gray-400); border-color: transparent;
+}
+.btn-ghost:hover:not(:disabled) { color: white; background: var(--gray-900); }
+
+.btn-danger {
+  background: transparent; color: #ff4444; border-color: #ff4444;
+}
+.btn-danger:hover:not(:disabled) { background: #ff4444; color: white; }
+
+.btn-sm { padding: 0.375rem 0.75rem; font-size: 0.8rem; }
+.btn-lg { padding: 0.875rem 1.75rem; font-size: 1rem; }
+
+/* ── Cards ──────────────────────────────────────────────────── */
+.card {
+  background: var(--gray-900);
+  border: 1px solid var(--gray-800);
+  border-radius: 10px;
+  transition: border-color 0.2s ease;
+}
+.card:hover { border-color: var(--gray-700); }
+.card-hover:hover { border-color: white; }
+
+/* ── Form inputs ─────────────────────────────────────────────── */
+.input {
+  width: 100%; padding: 0.625rem 0.875rem;
+  background: var(--gray-900); color: white;
+  border: 1px solid var(--gray-700); border-radius: 6px;
+  font-size: 0.9rem; font-family: inherit;
+  transition: border-color 0.15s ease;
+}
+.input:focus { outline: none; border-color: white; }
+.input::placeholder { color: var(--gray-500); }
+
+.label {
+  display: block; font-size: 0.8rem;
+  font-weight: 500; color: var(--gray-400);
+  margin-bottom: 0.375rem; letter-spacing: 0.05em; text-transform: uppercase;
+}
+
+/* ── Badge ──────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex; align-items: center;
+  padding: 0.2rem 0.6rem; border-radius: 4px;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+}
+.badge-easy   { background: #052e16; color: #4ade80; border: 1px solid #166534; }
+.badge-medium { background: #1c1407; color: #fbbf24; border: 1px solid #78350f; }
+.badge-hard   { background: #1a0000; color: #f87171; border: 1px solid #7f1d1d; }
+
+/* ── Progress bar ───────────────────────────────────────────── */
+.progress-bar {
+  width: 100%; height: 4px;
+  background: var(--gray-800); border-radius: 2px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: white;
+  border-radius: 2px; transition: width 0.5s ease;
+}
+
+/* ── Code blocks ─────────────────────────────────────────────── */
+pre, code {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.85em;
+}
+pre {
+  background: var(--gray-900); border: 1px solid var(--gray-800);
+  border-radius: 8px; padding: 1.25rem; overflow-x: auto;
+}
+code:not(pre code) {
+  background: var(--gray-800); padding: 0.15em 0.4em;
+  border-radius: 3px; color: var(--gray-100);
+}
+
+/* ── Sidebar layout ─────────────────────────────────────────── */
+.app-shell {
+  display: flex; min-height: 100vh;
+}
+.sidebar {
+  width: 260px; flex-shrink: 0;
+  background: #0a0a0a; border-right: 1px solid #111;
+  display: flex; flex-direction: column;
+  position: fixed; top: 0; left: 0; bottom: 0; overflow-y: auto; z-index: 40;
+}
+.main-content {
+  flex: 1; margin-left: 260px; min-height: 100vh;
+  background: #050505;
+}
+
+/* ── Divider ─────────────────────────────────────────────────── */
+.divider { height: 1px; background: var(--gray-900); }
+
+/* ── Animations ─────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes pulse-white {
+  0%,100% { opacity:1; }
+  50%      { opacity:0.4; }
+}
+
+.animate-fade-up  { animation: fadeUp 0.35s ease forwards; }
+.animate-fade-in  { animation: fadeIn 0.25s ease forwards; }
+.animate-pulse-white { animation: pulse-white 2s ease infinite; }
+
+/* ── Utility ─────────────────────────────────────────────────── */
+.truncate-2 {
+  display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden;
+}
